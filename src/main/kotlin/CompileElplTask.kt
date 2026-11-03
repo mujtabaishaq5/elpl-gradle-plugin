@@ -122,7 +122,7 @@ abstract class CompileElplTask @Inject constructor(
 
             val args = mutableListOf(
                 "java", "-cp", jvmClassPath, "syed.Main",
-                "build", "--debug",
+                "build",
                 "--classpath", fullClasspath,
                 "-o", outDir.absolutePath
             )
