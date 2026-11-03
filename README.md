@@ -57,7 +57,7 @@ In your Android application module's `build.gradle.kts` file, add the ELPL plugi
 ```kotlin
 plugins {
     id("com.android.application")
-    id("io.github.mujtabaishaq5.elpl") version "1.0.17"
+    id("io.github.mujtabaishaq5.elpl") version "1.0.17:1"
 }
 ```
 
