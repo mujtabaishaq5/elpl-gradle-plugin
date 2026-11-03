@@ -49,7 +49,7 @@ abstract class CompileElplTask @Inject constructor(
         binDir.mkdirs()
 
         // 🔥 Point straight to your local compiler jar at the project root
-        val localDevJar = File("/Users/apple/Projects/ELPL 2/elpl-compiler.jar")
+        val localDevJar = File("/Users/apple/Projects/ELPL-Compiler-NEW-Project/elpl-compiler.jar")
         val compilerJarFile: File
 
         if (localDevJar.exists()) {
@@ -122,7 +122,7 @@ abstract class CompileElplTask @Inject constructor(
 
             val args = mutableListOf(
                 "java", "-cp", jvmClassPath, "syed.Main",
-                "build",
+                "build", "--debug",
                 "--classpath", fullClasspath,
                 "-o", outDir.absolutePath
             )
