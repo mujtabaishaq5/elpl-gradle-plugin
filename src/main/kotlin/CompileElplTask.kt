@@ -6,15 +6,18 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.*
 import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
 import javax.inject.Inject
 import java.io.File
 import java.net.URL
 
+@DisableCachingByDefault(because = "Invokes external ELPL compiler process and local dev jar lookup")
 abstract class CompileElplTask @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
 
     @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
@@ -33,6 +36,7 @@ abstract class CompileElplTask @Inject constructor(
     abstract val androidSdkDir: Property<String>
 
     @get:InputFiles
+    @get:Classpath
     abstract val dependencyClasspath: ConfigurableFileCollection
 
     @get:Input

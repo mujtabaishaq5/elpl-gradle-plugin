@@ -81,7 +81,12 @@ class ElplAndroidPlugin : Plugin<Project> {
                     }
 
                     val kotlinTaskName = "compile${capitalizedVariantName}Kotlin"
-                    dependsOn(kotlinTaskName)
+                    val javaTaskName = "compile${capitalizedVariantName}JavaWithJavac"
+
+                    dependsOn(
+                        project.tasks.matching { it.name == kotlinTaskName || it.name == javaTaskName }
+                    )
+
                 }
 
                 val injectElplClasses = project.tasks.register<InjectElplClassesTask>("inject${capitalizedVariantName}ElplClasses") {

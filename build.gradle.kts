@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.mujtabaishaq5"
-version = "1.0.17:1"
+version = "1.0.18"
 
 repositories {
     google()
